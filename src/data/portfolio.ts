@@ -51,6 +51,7 @@ export interface PhotoEntry {
   caption: string;
   meta: string;
   src?: string; // Drop images into public/photos/ and set e.g. '/photos/alps.jpg'
+  wide?: boolean;
 }
 
 export const PROFILE = {
@@ -291,6 +292,14 @@ export const REPOS: RepoEntry[] = [
 
 export const PHOTOS: PhotoEntry[] = [
   {
+    id: 'tuscany-balloon',
+    title: 'Morning Drift',
+    caption: 'Hot air balloon gliding over cypress-lined hills in early golden light.',
+    meta: 'Tuscany · Landscape',
+    src: '/photos/tuscany-balloon.jpg',
+    wide: true,
+  },
+  {
     id: 'aussie-golden-hour',
     title: 'Golden Hour Watch',
     caption: 'Warm backlight on timber logs — my favorite co-pilot.',
@@ -412,7 +421,7 @@ export const THREADS: Record<ArtifactId, ThreadDefinition> = {
     artifactTitle: 'Gallery · Photography',
     artifactType: 'Gallery',
     chipTitle: 'Photography & Off the Clock',
-    chipSubtitle: '4 curated frames · Sony α7 III · Travel & dog',
+    chipSubtitle: '5 curated frames · Sony α7 III · Travel & dog',
     slashCommand: '/photos',
     defaultPrompt: 'What does Anže do outside of software engineering?',
     defaultReply:

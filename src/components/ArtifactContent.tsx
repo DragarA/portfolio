@@ -784,7 +784,7 @@ export function ArtifactContent({
             {PHOTOS.map((photo, idx) => (
               <button
                 type="button"
-                className="photo-card"
+                className={`photo-card ${photo.wide ? 'wide' : ''}`}
                 key={photo.id}
                 onClick={() => setLightboxIndex(idx)}
               >

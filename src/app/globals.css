@@ -1124,6 +1124,14 @@ a {
   transform: translateY(-1px);
 }
 
+.photo-card.wide {
+  grid-column: 1 / -1;
+}
+
+.photo-card.wide .photo-thumb {
+  aspect-ratio: 16 / 9;
+}
+
 .photo-thumb {
   aspect-ratio: 4 / 3;
   background: var(--bg);
