@@ -432,9 +432,9 @@ export function ArtifactContent({
               />
 
               <rect
-                x="92"
+                x="56"
                 y="96"
-                width="200"
+                width="268"
                 height="48"
                 rx="8"
                 fill="var(--surface)"
@@ -442,7 +442,7 @@ export function ArtifactContent({
                 strokeWidth="1.2"
               />
               <text
-                x="192"
+                x="190"
                 y="117"
                 textAnchor="middle"
                 fill="var(--text)"
@@ -452,7 +452,7 @@ export function ArtifactContent({
                 AWS SNS / SQS Async Workers
               </text>
               <text
-                x="192"
+                x="190"
                 y="133"
                 textAnchor="middle"
                 fill="var(--text-muted)"
@@ -546,23 +546,45 @@ export function ArtifactContent({
                 Self-hosted round_trip
               </text>
 
-              <line x1="190" y1="64" x2="190" y2="96" stroke="var(--accent)" strokeWidth="1.2" />
+              <path
+                d="M 190 64 L 190 80 M 99 80 L 281 80 M 99 80 L 99 96 M 281 80 L 281 96"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="1.2"
+              />
 
               <rect
-                x="72"
+                x="14"
                 y="96"
-                width="236"
-                height="46"
+                width="170"
+                height="48"
                 rx="8"
                 fill="var(--surface)"
                 stroke="var(--border-strong)"
                 strokeWidth="1.2"
               />
-              <text x="190" y="116" textAnchor="middle" fill="var(--text)" fontSize="10.5" fontWeight="600">
-                PostgreSQL + PostGIS (Drizzle) · OpenRouter
+              <text x="99" y="116" textAnchor="middle" fill="var(--text)" fontSize="10" fontWeight="600">
+                PostgreSQL + PostGIS
               </text>
-              <text x="190" y="131" textAnchor="middle" fill="var(--text-muted)" fontSize="8.8">
-                Spatial POI queries · Moderation · Natural-language parsing
+              <text x="99" y="132" textAnchor="middle" fill="var(--text-muted)" fontSize="8.6">
+                Drizzle ORM · Spatial POIs
+              </text>
+
+              <rect
+                x="196"
+                y="96"
+                width="170"
+                height="48"
+                rx="8"
+                fill="var(--surface)"
+                stroke="var(--border-strong)"
+                strokeWidth="1.2"
+              />
+              <text x="281" y="116" textAnchor="middle" fill="var(--text)" fontSize="10" fontWeight="600">
+                OpenRouter LLM
+              </text>
+              <text x="281" y="132" textAnchor="middle" fill="var(--text-muted)" fontSize="8.6">
+                Natural-language prompts
               </text>
             </svg>
           </div>
