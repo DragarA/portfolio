@@ -96,9 +96,10 @@ export const PROFILE = {
       'CloudWatch / Sentry',
     ],
     aiAndTooling: [
-      'Agentic Dev Workflows',
-      'Spec-Driven Design',
+      'Claude Code',
+      'Codex',
       'OpenRouter / LLM APIs',
+      'Spec-Driven Architecture',
       'OpenAPI SDK Codegen',
       'Raycast / Swift Utilities',
     ],
@@ -126,21 +127,20 @@ export const PROFILE = {
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'current-fullstack',
-    // TODO: Add your current company name here if you want it listed publicly
-    company: 'Current Role',
+    company: 'Povio Inc / Vyne Dental',
     role: 'Full Stack Engineer',
     period: 'Early 2026 – Present',
-    location: 'Remote / Slovenia',
+    location: 'Remote',
     current: true,
     summary:
-      'Shipping end-to-end full-stack products across TypeScript frontends, APIs, and databases — heavily leveraging AI coding tooling and spec-driven workflows to deliver at high velocity without sacrificing architecture quality.',
+      'Transitioned internally from Lead Backend Engineer into vertical full-stack ownership across React/Next.js frontends, TypeScript APIs, and PostgreSQL — heavily leveraging Claude Code, Codex, and OpenRouter to ship end-to-end features at high velocity.',
     highlights: [
-      'Owns features vertically across React/Next.js frontends, TypeScript APIs, and PostgreSQL schemas',
-      'Integrates modern AI coding agents, structured specs, and automated verification loops into daily engineering',
-      'Combines 10 years of backend architecture fundamentals with rapid AI-assisted iteration and strict code review',
-      'Designs pragmatic AI-powered product features where LLMs add real value — and deterministic systems where reliability wins',
+      'Owns product features vertically across React/Next.js UI, Node.js/TypeScript APIs, and PostgreSQL schemas',
+      'Uses Claude Code and Codex with spec-driven workflows and automated verification loops to accelerate delivery without compromising architecture',
+      'Combines 10 years of backend systems fundamentals with AI-assisted iteration, strict typing, and pragmatic code review',
+      'Integrates LLM workflows via OpenRouter where unstructured input adds value, while keeping core paths deterministic and reliable',
     ],
-    stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'AI Tooling'],
+    stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Claude Code', 'Codex', 'OpenRouter'],
   },
   {
     id: 'povio-vyne',
@@ -149,9 +149,9 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'Jan 2022 – Early 2026',
     location: 'Remote',
     summary:
-      'Led backend engineering and architecture for 5+ core services powering a multi-tenant dental clinic management SaaS serving 2,000+ clinics and millions of daily API requests.',
+      'Led backend engineering and architecture for 5+ core backend services powering a multi-tenant dental clinic management SaaS serving 2,000+ clinics and millions of daily API requests.',
     highlights: [
-      'Led backend development and architecture across 5+ core services powering scheduling, records, billing, and campaigns',
+      'Led backend development and architecture across 5+ core backend services powering scheduling, records, billing, and campaigns',
       'Designed and maintained distributed systems handling millions of daily requests on AWS (ECS, SNS/SQS, CloudWatch, Parameter Store) and PostgreSQL',
       'Built conflict-aware appointment scheduling, embeddable booking/chat widgets, and async patient notification & recall pipelines',
       'Improved GitLab CI/CD pipelines, monitoring, and Sentry alerting to shorten release cycles and speed up incident response',
@@ -341,7 +341,7 @@ export const THREADS: Record<ArtifactId, ThreadDefinition> = {
     slashCommand: '/overview',
     defaultPrompt: 'Give me the quick overview on Anže.',
     defaultReply:
-      'Anže is a Full Stack & Lead Backend Engineer in Slovenia with 10 years of production experience. After leading backend architecture for a 2,000+ clinic SaaS at Povio / Vyne Dental through early 2026, he now works as a Full Stack Engineer leaning heavily on modern AI coding workflows to ship end-to-end systems fast.',
+      'Anže is a Full Stack & Lead Backend Engineer in Slovenia with 10 years of production experience. After leading backend architecture for a 2,000+ clinic SaaS at Povio / Vyne Dental through early 2026, he transitioned into a Full Stack Engineer role there — leaning heavily on Claude Code, Codex, and OpenRouter to ship end-to-end systems fast.',
     followUps: ['How does he use AI tooling?', 'Walk me through Vyne Dental', 'Show me his GitHub repos'],
   },
   'ai-workflow': {
@@ -355,7 +355,7 @@ export const THREADS: Record<ArtifactId, ThreadDefinition> = {
     slashCommand: '/ai',
     defaultPrompt: 'How does Anže use AI tooling in his current Full Stack role?',
     defaultReply:
-      'Since shifting into a Full Stack Engineer role in early 2026, Anže pairs 10 years of backend architecture fundamentals with agentic AI coding workflows — using spec-first design, typed contracts (OpenAPI, Drizzle, Prisma), and live end-to-end verification to ship across the entire stack rapidly.',
+      'Since shifting into a Full Stack Engineer role at Povio / Vyne Dental in early 2026, Anže pairs 10 years of backend architecture fundamentals with Claude Code, Codex, and OpenRouter — using spec-first design, typed contracts (OpenAPI, Drizzle, Prisma), and live end-to-end verification to ship across the entire stack rapidly.',
     followUps: ['See Slovenian Ride Planner', 'Show 10-year experience', 'Open contact form'],
   },
   vyne: {

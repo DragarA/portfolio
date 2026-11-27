@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Anže Dragar — Resume</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --paper: #fcfbf8;
+    --ink: #1f1e1a;
+    --muted: #5c574d;
+    --faint: #847e72;
+    --accent: #c45d3b;
+    --rule: #e2ddd2;
+    --chip-bg: #f3efe6;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 8.3pt;
+    line-height: 1.35;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 10.5mm 13.5mm 10mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 1.4px solid var(--ink);
+    margin-bottom: 9px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .headline {
+    font-size: 9.1pt;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+
+  .contact-bar {
+    margin-top: 5px;
+    font-size: 8pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .contact-bar a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sep {
+    color: var(--faint);
+  }
+
+  /* Two-column editorial grid */
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: 8.5px;
+    flex: 1;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 31mm 1fr;
+    gap: 5mm;
+  }
+
+  .row-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    padding-top: 1px;
+    line-height: 1.3;
+  }
+
+  .row-content {
+    border-left: 1px solid var(--rule);
+    padding-left: 4.5mm;
+  }
+
+  .summary-text {
+    color: var(--ink);
+    font-size: 8.35pt;
+    line-height: 1.4;
+  }
+
+  /* Experience */
+  .company-block {
+    margin-bottom: 7.5px;
+  }
+  .company-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+
+  .company-name {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .company-loc {
+    font-size: 7.8pt;
+    color: var(--faint);
+    font-weight: 500;
+  }
+
+  .role-block {
+    margin-top: 3px;
+    margin-bottom: 5.5px;
+  }
+  .role-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .role-title {
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .role-period {
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  li {
+    position: relative;
+    padding-left: 9px;
+    color: var(--ink);
+    font-size: 8.15pt;
+    line-height: 1.34;
+  }
+
+  li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .stack-line {
+    margin-top: 2.5px;
+    font-size: 7.6pt;
+    color: var(--muted);
+  }
+
+  .stack-line strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Projects */
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-item {
+    font-size: 8.1pt;
+    line-height: 1.34;
+    color: var(--ink);
+  }
+
+  .project-item a {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 7pt;
+    color: var(--accent);
+    background: var(--chip-bg);
+    padding: 0.5px 4.5px;
+    border-radius: 3px;
+    margin-left: 3px;
+  }
+
+  /* Education */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .edu-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 8.2pt;
+  }
+
+  .edu-sub {
+    color: var(--muted);
+    font-size: 7.8pt;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+
+  .skill-row {
+    font-size: 8pt;
+    line-height: 1.34;
+    color: var(--muted);
+  }
+
+  .skill-row strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>ANŽE DRAGAR</h1>
+      <div class="headline">Full Stack &amp; Lead Backend Engineer · TypeScript, Node.js, React/Next.js, C#, AWS, PostgreSQL</div>
+      <div class="contact-bar">
+        <a href="mailto:anzedragar12@gmail.com">anzedragar12@gmail.com</a>
+        <span class="sep">·</span>
+        <span>Slovenia (Remote / Hybrid)</span>
+        <span class="sep">·</span>
+        <a href="https://portfolio.anzedragar.com">portfolio.anzedragar.com</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/DragarA">github.com/DragarA</a>
+        <span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/anze-dragar-044a59b0">linkedin.com/in/anze-dragar</a>
+      </div>
+    </header>
+
+    <main class="sections">
+      <!-- Summary -->
+      <section class="row">
+        <div class="row-label">Summary</div>
+        <div class="row-content">
+          <p class="summary-text">
+            Software engineer with 10+ years of production experience across high-throughput backend architecture, PostgreSQL/SQL Server tuning, and full-stack TypeScript delivery. Led backend architecture for a multi-tenant SaaS serving 2,000+ dental clinics before transitioning into full-stack product engineering accelerated by modern AI tooling (Claude Code, Codex, OpenRouter). Focused on clean system boundaries, pragmatic design, and shipping maintainable software fast.
+          </p>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="row">
+        <div class="row-label">Experience</div>
+        <div class="row-content">
+          <!-- Povio / Vyne Dental -->
+          <div class="company-block">
+            <div class="company-header">
+              <span class="company-name">Povio Inc / Vyne Dental</span>
+              <span class="company-loc">Remote · Jan 2022 – Present</span>
+            </div>
+
+            <div class="role-block">
+              <div class="role-header">
+                <span class="role-title">Full Stack Engineer</span>
+                <span class="role-period">Early 2026 – Present</span>
+              </div>
+              <ul>
+                <li>Transitioned from backend leadership into vertical full-stack ownership across React/Next.js frontends, Node.js/TypeScript APIs, and PostgreSQL data models.</li>
+                <li>Adopted AI-native engineering workflows using Claude Code and Codex with spec-driven architecture and automated verification loops to accelerate end-to-end delivery without compromising code quality.</li>
+                <li>Built pragmatic AI-assisted product features via OpenRouter while maintaining strict type safety, clear API contracts, and deterministic core workflows.</li>
+              </ul>
+              <div class="stack-line"><strong>Stack:</strong> TypeScript, React, Next.js, Node.js, PostgreSQL, Claude Code, Codex, OpenRouter</div>
+            </div>
+
+            <div class="role-block">
+              <div class="role-header">
+                <span class="role-title">Lead Backend Engineer</span>
+                <span class="role-period">Jan 2022 – Early 2026</span>
+              </div>
+              <ul>
+                <li>Led backend architecture and development across 5+ core backend services powering a multi-tenant SaaS serving 2,000+ dental clinics and millions of daily API requests.</li>
+                <li>Architected conflict-aware appointment scheduling, embeddable booking/chat widgets, and async patient notification &amp; recall campaign pipelines on AWS (ECS, SNS/SQS, CloudWatch, Parameter Store) and PostgreSQL.</li>
+                <li>Streamlined GitLab CI/CD pipelines, CloudWatch monitoring, and Sentry alerting — reducing release lead times and speeding up incident response across distributed international teams.</li>
+              </ul>
+              <div class="stack-line"><strong>Stack:</strong> Node.js, TypeScript, PostgreSQL, AWS (ECS, SNS/SQS, CloudWatch, Parameter Store), GitLab CI/CD, Sentry</div>
+            </div>
+          </div>
+
+          <!-- RRC -->
+          <div class="company-block">
+            <div class="company-header">
+              <span class="company-name">RRC Računalniške Storitve d.o.o.</span>
+              <span class="company-loc">Ljubljana, Slovenia</span>
+            </div>
+
+            <div class="role-block">
+              <div class="role-header">
+                <span class="role-title">Full Stack Engineer &amp; Project Architect</span>
+                <span class="role-period">Feb 2016 – Dec 2021</span>
+              </div>
+              <ul>
+                <li>Architected and delivered an enterprise ERP Document Management System featuring versioning, OCR auto-sorting, full-text search, multi-level approval workflows, and RBAC audit logs.</li>
+                <li>Built ASP.NET / ASP.NET Core web applications and REST APIs for enterprise clients, migrating legacy systems to modern .NET and optimizing high-traffic MS SQL Server queries.</li>
+                <li>Served as client-facing technical analyst and project architect while mentoring junior engineers and standardizing Git and CI workflows.</li>
+              </ul>
+              <div class="stack-line"><strong>Stack:</strong> C#, ASP.NET Core, MS SQL Server, Entity Framework, JavaScript, Azure, GitLab CI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Projects -->
+      <section class="row">
+        <div class="row-label">Selected Projects</div>
+        <div class="row-content">
+          <div class="project-list">
+            <div class="project-item">
+              <a href="https://github.com/DragarA/rider-app">Slovenian Ride Planner (rider-app)</a>
+              <span class="project-tag">Hono · PostGIS · GraphHopper · OpenRouter</span> — Full-stack spatial route planner combining self-hosted GraphHopper round-trip routing, MapLibre GL vector tiles, Drizzle ORM, and natural-language route prompts.
+            </div>
+            <div class="project-item">
+              <a href="https://github.com/DragarA/riding-tracker">Stable Manager (riding-tracker)</a>
+              <span class="project-tag">Next.js · Prisma · PostgreSQL</span> — Production ranch app for tracking riding lessons, boarder batch billing with rate overrides, NextAuth authentication, and monthly revenue dashboards.
+            </div>
+            <div class="project-item">
+              <a href="https://github.com/DragarA/fotomania">Fotomania</a> &amp; <a href="https://github.com/DragarA">Dev Utilities</a>
+              <span class="project-tag">NestJS OpenAPI · Swift · Raycast</span> — Contract-first Turborepo with autogenerated TypeScript SDK (@hey-api/openapi-ts), plus a native macOS Swift link router and Raycast developer extensions.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="row">
+        <div class="row-label">Education &amp; Certs</div>
+        <div class="row-content">
+          <div class="edu-list">
+            <div class="edu-item">
+              <div>
+                <span class="edu-title">B.Sc. in Computer and Information Science</span>
+                <span class="edu-sub"> · University of Ljubljana, FRI</span>
+              </div>
+              <span class="role-period">2018</span>
+            </div>
+            <div class="edu-item">
+              <div>
+                <span class="edu-title">Microsoft Certified Solutions Developer (MCSD): App Builder</span>
+                <span class="edu-sub"> · Microsoft</span>
+              </div>
+              <span class="role-period">2020</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="row">
+        <div class="row-label">Technical Skills</div>
+        <div class="row-content">
+          <div class="skills-grid">
+            <div class="skill-row"><strong>Languages &amp; Frameworks:</strong> TypeScript, Node.js, React, Next.js, Hono, NestJS, C#, ASP.NET Core, SQL, Swift</div>
+            <div class="skill-row"><strong>Databases &amp; ORMs:</strong> PostgreSQL, PostGIS, MS SQL Server, Drizzle ORM, Prisma, Entity Framework, query tuning &amp; data modeling</div>
+            <div class="skill-row"><strong>Cloud &amp; DevOps:</strong> AWS (ECS, SNS, SQS, CloudWatch, Parameter Store), Docker, GitLab CI/CD, GitHub Actions, Sentry, Azure</div>
+            <div class="skill-row"><strong>AI &amp; Engineering Workflow:</strong> Claude Code, Codex, OpenRouter / LLM APIs, spec-driven architecture, OpenAPI SDK codegen, distributed systems</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

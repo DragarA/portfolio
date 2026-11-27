@@ -50,8 +50,8 @@ const INTENT_RULES: IntentRule[] = [
   {
     id: 'ai-tooling',
     artifactId: 'ai-workflow',
-    phrases: ['ai tooling', 'ai workflow', 'ai agent', 'coding agent', 'current role', 'full stack', '2026', 'llm', 'openrouter', 'cursor', 'claude'],
-    keywords: ['ai', 'agent', 'agentic', 'prompt', 'vibe', 'copilot', 'fullstack', 'current', 'now', 'today'],
+    phrases: ['ai tooling', 'ai workflow', 'ai agent', 'coding agent', 'current role', 'full stack', '2026', 'llm', 'openrouter', 'claude code', 'codex'],
+    keywords: ['ai', 'agent', 'agentic', 'prompt', 'claude', 'codex', 'openrouter', 'copilot', 'fullstack', 'current', 'now', 'today'],
     weight: 1.3,
   },
   {
