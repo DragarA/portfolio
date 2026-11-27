@@ -77,6 +77,7 @@ export function ArtifactContent({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [repoFilter, setRepoFilter] = useState<'all' | 'app' | 'utility'>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -815,7 +816,24 @@ export function ArtifactContent({
               aria-label={activePhoto.title}
               onClick={() => setLightboxIndex(null)}
             >
-              <div className="lightbox-frame" onClick={(e) => e.stopPropagation()}>
+              <div
+                className="lightbox-frame"
+                onClick={(e) => e.stopPropagation()}
+                onTouchStart={(e) => setTouchStartX(e.changedTouches[0]?.clientX ?? null)}
+                onTouchEnd={(e) => {
+                  if (touchStartX === null) return;
+                  const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+                  const delta = endX - touchStartX;
+                  setTouchStartX(null);
+                  if (Math.abs(delta) < 45) return;
+                  setLightboxIndex((i) => {
+                    if (i === null) return 0;
+                    return delta < 0
+                      ? (i + 1) % PHOTOS.length
+                      : (i - 1 + PHOTOS.length) % PHOTOS.length;
+                  });
+                }}
+              >
                 <button
                   type="button"
                   className="lightbox-close"

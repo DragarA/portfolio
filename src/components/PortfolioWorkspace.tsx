@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowUp,
   Briefcase,
   Camera,
@@ -77,6 +78,8 @@ export function PortfolioWorkspace() {
   const [artifactView, setArtifactView] = useState<'preview' | 'json'>('preview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
@@ -90,17 +93,34 @@ export function PortfolioWorkspace() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const streamTimerRef = useRef<number | null>(null);
 
-  // Sync persisted theme
+  // Sync persisted theme and responsive breakpoints
   useEffect(() => {
     const saved = window.localStorage.getItem('ad-portfolio-theme');
     if (saved === 'light' || saved === 'dark') {
       setTheme(saved);
       document.documentElement.classList.toggle('light', saved === 'light');
     }
-    // On narrow mobile screens, let users see the chat first and open artifacts on click
-    if (window.innerWidth <= 1080) {
+
+    const compactMq = window.matchMedia('(max-width: 1080px)');
+    const mobileMq = window.matchMedia('(max-width: 820px)');
+
+    const syncViewport = () => {
+      setIsCompactViewport(compactMq.matches);
+      setIsMobileViewport(mobileMq.matches);
+    };
+    syncViewport();
+
+    // On narrow/tablet screens, start on the chat pane so visitors aren't blocked by an overlay
+    if (compactMq.matches) {
       setArtifactOpen(false);
     }
+
+    compactMq.addEventListener('change', syncViewport);
+    mobileMq.addEventListener('change', syncViewport);
+    return () => {
+      compactMq.removeEventListener('change', syncViewport);
+      mobileMq.removeEventListener('change', syncViewport);
+    };
   }, []);
 
   useEffect(() => {
@@ -165,7 +185,11 @@ export function PortfolioWorkspace() {
     if (artifactId) {
       setActiveArtifact(artifactId);
       setArtifactView('preview');
-      setArtifactOpen(true);
+      // On desktop, show the artifact immediately alongside the chat.
+      // On mobile/tablet, let the user read the reply first and tap the artifact card or header tab.
+      if (!window.matchMedia('(max-width: 1080px)').matches) {
+        setArtifactOpen(true);
+      }
     }
 
     let cursor = 0;
@@ -240,12 +264,20 @@ export function PortfolioWorkspace() {
       )
     : [];
 
+  const showBackdrop =
+    mobileSidebarOpen || (artifactOpen && isCompactViewport && !isMobileViewport);
+
   return (
     <div className="workspace-root">
-      {/* Mobile overlay backdrop */}
+      {/* Overlay backdrop for mobile drawer and tablet artifact slide-over */}
       <div
-        className={`backdrop ${mobileSidebarOpen ? 'visible' : ''}`}
-        onClick={() => setMobileSidebarOpen(false)}
+        className={`backdrop ${showBackdrop ? 'visible' : ''}`}
+        onClick={() => {
+          setMobileSidebarOpen(false);
+          if (isCompactViewport && !isMobileViewport) {
+            setArtifactOpen(false);
+          }
+        }}
       />
 
       {/* Left Sidebar */}
@@ -258,7 +290,7 @@ export function PortfolioWorkspace() {
           <div className="brand-identity">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={PROFILE.avatarUrl} alt={PROFILE.name} className="brand-avatar" />
-            {!sidebarCollapsed && (
+            {(!sidebarCollapsed || isMobileViewport) && (
               <div style={{ minWidth: 0 }}>
                 <div className="brand-name">{PROFILE.name}</div>
                 <div className="brand-status">
@@ -270,11 +302,19 @@ export function PortfolioWorkspace() {
           </div>
           <button
             type="button"
-            className="icon-ghost-btn"
+            className="icon-ghost-btn desktop-collapse-btn"
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setSidebarCollapsed((v) => !v)}
           >
             {sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+          <button
+            type="button"
+            className="icon-ghost-btn mobile-sidebar-close"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileSidebarOpen(false)}
+          >
+            <X size={18} />
           </button>
         </div>
 
@@ -285,10 +325,12 @@ export function PortfolioWorkspace() {
           title="New conversation"
         >
           <Plus size={15} />
-          {!sidebarCollapsed && <span>New conversation</span>}
+          {(!sidebarCollapsed || isMobileViewport) && <span>New conversation</span>}
         </button>
 
-        {!sidebarCollapsed && <div className="sidebar-section-label">Artifacts &amp; Threads</div>}
+        {(!sidebarCollapsed || isMobileViewport) && (
+          <div className="sidebar-section-label">Artifacts &amp; Threads</div>
+        )}
 
         <nav className="nav-list" aria-label="Portfolio threads">
           {SIDEBAR_ORDER.map((id) => {
@@ -303,14 +345,14 @@ export function PortfolioWorkspace() {
                 title={thread.navLabel}
               >
                 {ARTIFACT_ICONS[id]}
-                {!sidebarCollapsed && <span>{thread.navLabel}</span>}
+                {(!sidebarCollapsed || isMobileViewport) && <span>{thread.navLabel}</span>}
               </button>
             );
           })}
         </nav>
 
         <div className="sidebar-footer">
-          {!sidebarCollapsed ? (
+          {!sidebarCollapsed || isMobileViewport ? (
             <>
               <div className="footer-row">
                 <a className="footer-pill" href={PROFILE.resumeUrl} download>
@@ -371,6 +413,26 @@ export function PortfolioWorkspace() {
             <span className="engine-badge" title="Deterministic local router — zero LLM latency or hallucination">
               local · deterministic
             </span>
+            <div className="seg-tabs mobile-view-switch" role="tablist" aria-label="Workspace view">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!artifactOpen}
+                className={`seg-tab ${!artifactOpen ? 'active' : ''}`}
+                onClick={() => setArtifactOpen(false)}
+              >
+                Chat
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={artifactOpen}
+                className={`seg-tab ${artifactOpen ? 'active' : ''}`}
+                onClick={() => setArtifactOpen(true)}
+              >
+                Artifact
+              </button>
+            </div>
             <button
               type="button"
               className="artifact-toggle-btn"
@@ -499,11 +561,22 @@ export function PortfolioWorkspace() {
       {artifactOpen && (
         <section className="artifact-pane" aria-label="Artifact panel">
           <header className="artifact-header">
-            <div className="artifact-header-title">
-              <span style={{ color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
-                {ARTIFACT_ICONS[activeArtifact]}
-              </span>
-              <span>{getArtifactHeading(activeArtifact)}</span>
+            <div className="artifact-header-left">
+              <button
+                type="button"
+                className="mobile-back-btn"
+                aria-label="Back to chat"
+                onClick={() => setArtifactOpen(false)}
+              >
+                <ArrowLeft size={16} />
+                <span>Chat</span>
+              </button>
+              <div className="artifact-header-title">
+                <span className="artifact-header-icon">
+                  {ARTIFACT_ICONS[activeArtifact]}
+                </span>
+                <span>{getArtifactHeading(activeArtifact)}</span>
+              </div>
             </div>
 
             <div className="artifact-controls">
@@ -525,7 +598,7 @@ export function PortfolioWorkspace() {
               </div>
               <button
                 type="button"
-                className="icon-ghost-btn"
+                className="icon-ghost-btn desktop-artifact-close"
                 aria-label="Close artifact"
                 onClick={() => setArtifactOpen(false)}
               >
