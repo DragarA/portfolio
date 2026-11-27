@@ -68,6 +68,7 @@ export const PROFILE = {
   resumeUrl: '/resume.pdf',
   avatarUrl: '/avatar.png',
   links: {
+    website: 'https://anzedragar.com',
     github: 'https://github.com/DragarA',
     linkedin: 'https://www.linkedin.com/in/anze-dragar-044a59b0',
   },

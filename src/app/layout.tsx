@@ -21,11 +21,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://anzedragar.com'),
   title: 'Anže Dragar — Full Stack & Lead Backend Engineer',
   description:
     'Full Stack & Lead Backend Engineer with 10 years of experience in Node.js, TypeScript, C#, ASP.NET, PostgreSQL, AWS, and AI-accelerated engineering workflows.',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
+    url: 'https://anzedragar.com',
+    siteName: 'Anže Dragar',
     title: 'Anže Dragar — Full Stack & Lead Backend Engineer',
     description:
       '10 years building high-throughput backend systems and AI-accelerated full-stack products. Interactive portfolio.',
