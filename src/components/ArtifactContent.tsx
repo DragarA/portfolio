@@ -1,15 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Camera,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Download,
   ExternalLink,
   Mail,
   Send,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   AI_WORKFLOW,
@@ -51,7 +54,7 @@ function getArtifactJson(id: ArtifactId): unknown {
       return { timeline: EXPERIENCE, education: PROFILE.education };
     case 'photos':
       return {
-        note: 'Drop JPEGs/WebPs into public/photos/ and set src in src/data/portfolio.ts',
+        camera: 'Sony α7 III (ILCE-7M3)',
         photos: PHOTOS,
       };
     case 'contact':
@@ -73,6 +76,24 @@ export function ArtifactContent({
   const [copiedJson, setCopiedJson] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [repoFilter, setRepoFilter] = useState<'all' | 'app' | 'utility'>('all');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((i) => (i === null ? null : (i + 1) % PHOTOS.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((i) =>
+          i === null ? null : (i - 1 + PHOTOS.length) % PHOTOS.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex]);
 
   // Contact form state
   const [inquiryType, setInquiryType] = useState('Freelance / Architecture Consulting');
@@ -749,22 +770,28 @@ export function ArtifactContent({
         </div>
       );
 
-    case 'photos':
+    case 'photos': {
+      const activePhoto = lightboxIndex !== null ? PHOTOS[lightboxIndex] : null;
       return (
         <div>
           <div className="doc-eyebrow">Personal · Off the Clock</div>
           <h1 className="doc-h1">Through the Lens</h1>
           <p className="doc-sub">
-            Photography, Slovenian roads, and spending time with my dog.
+            A few favorite frames — travel, night exposures, and my Australian Shepherd. Click any photo to view full-size.
           </p>
 
           <div className="photo-grid">
-            {PHOTOS.map((photo) => (
-              <div className="photo-card" key={photo.id}>
+            {PHOTOS.map((photo, idx) => (
+              <button
+                type="button"
+                className="photo-card"
+                key={photo.id}
+                onClick={() => setLightboxIndex(idx)}
+              >
                 <div className="photo-thumb">
                   {photo.src ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photo.src} alt={photo.title} />
+                    <img src={photo.src} alt={photo.title} loading="lazy" />
                   ) : (
                     <>
                       <Camera size={20} />
@@ -776,25 +803,70 @@ export function ArtifactContent({
                   <div className="photo-title">{photo.title}</div>
                   <div className="photo-exif">{photo.meta}</div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
-          <div className="doc-card" style={{ marginTop: 14 }}>
-            <div className="doc-card-title" style={{ marginBottom: 4 }}>
-              Adding your real shots
+          {activePhoto && activePhoto.src && (
+            <div
+              className="lightbox-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label={activePhoto.title}
+              onClick={() => setLightboxIndex(null)}
+            >
+              <div className="lightbox-frame" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  className="lightbox-close"
+                  aria-label="Close photo"
+                  onClick={() => setLightboxIndex(null)}
+                >
+                  <X size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="lightbox-nav prev"
+                  aria-label="Previous photo"
+                  onClick={() =>
+                    setLightboxIndex((i) =>
+                      i === null ? 0 : (i - 1 + PHOTOS.length) % PHOTOS.length
+                    )
+                  }
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.title}
+                  className="lightbox-img"
+                />
+                <button
+                  type="button"
+                  className="lightbox-nav next"
+                  aria-label="Next photo"
+                  onClick={() =>
+                    setLightboxIndex((i) =>
+                      i === null ? 0 : (i + 1) % PHOTOS.length
+                    )
+                  }
+                >
+                  <ChevronRight size={20} />
+                </button>
+                <div className="lightbox-caption">
+                  <div>
+                    <div className="lightbox-title">{activePhoto.title}</div>
+                    <div className="lightbox-sub">{activePhoto.caption}</div>
+                  </div>
+                  <span className="tag">{activePhoto.meta}</span>
+                </div>
+              </div>
             </div>
-            <p className="doc-card-body">
-              Drop your favorite images into{' '}
-              <code style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>
-                public/photos/
-              </code>{' '}
-              and add their paths to the <strong>PHOTOS</strong> array in{' '}
-              <code style={{ fontFamily: 'var(--font-mono)' }}>src/data/portfolio.ts</code>.
-            </p>
-          </div>
+          )}
         </div>
       );
+    }
 
     case 'contact':
       return (

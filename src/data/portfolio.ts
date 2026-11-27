@@ -289,31 +289,34 @@ export const REPOS: RepoEntry[] = [
   },
 ];
 
-// Drop your favorite shots into portfolio/public/photos/ and add their `src` paths below!
 export const PHOTOS: PhotoEntry[] = [
   {
-    id: 'alps',
-    title: 'Slovenian Alpine Pass',
-    caption: 'Early morning light on the road.',
-    meta: '35mm · f/2.8 · ISO 100',
+    id: 'aussie-golden-hour',
+    title: 'Golden Hour Watch',
+    caption: 'Warm backlight on timber logs — my favorite co-pilot.',
+    meta: 'Sony α7 III · Portrait',
+    src: '/photos/aussie-golden-hour.jpg',
   },
   {
-    id: 'dog',
-    title: 'Best Co-pilot',
-    caption: 'Quality assurance for every weekend walk.',
-    meta: '50mm · f/1.8 · ISO 200',
+    id: 'aussie-tulips',
+    title: 'Spring in the Tulips',
+    caption: 'Low-angle portrait framed by spring blooms.',
+    meta: 'Sony α7 III · Arboretum',
+    src: '/photos/aussie-tulips.jpg',
   },
   {
-    id: 'golden-hour',
-    title: 'Golden Hour Ridge',
-    caption: 'Chasing low sun after shutting the laptop.',
-    meta: '85mm · f/2.0 · ISO 100',
+    id: 'budapest-night',
+    title: 'Danube After Dark',
+    caption: 'Long exposure over the Chain Bridge and Hungarian Parliament.',
+    meta: 'Budapest · Night',
+    src: '/photos/budapest-night.jpg',
   },
   {
-    id: 'roads',
-    title: 'Backroad Curves',
-    caption: 'Field research for Slovenian Ride Planner.',
-    meta: '28mm · f/4.0 · ISO 160',
+    id: 'budapest-bridge-frame',
+    title: 'Framed Symmetry',
+    caption: 'Looking down Széchenyi Chain Bridge toward St. Stephen’s Basilica.',
+    meta: 'Budapest · Street',
+    src: '/photos/budapest-bridge-frame.jpg',
   },
 ];
 
@@ -409,11 +412,11 @@ export const THREADS: Record<ArtifactId, ThreadDefinition> = {
     artifactTitle: 'Gallery · Photography',
     artifactType: 'Gallery',
     chipTitle: 'Photography & Off the Clock',
-    chipSubtitle: 'Selected frames · Riding, landscapes & dog',
+    chipSubtitle: '4 curated frames · Sony α7 III · Travel & dog',
     slashCommand: '/photos',
     defaultPrompt: 'What does Anže do outside of software engineering?',
     defaultReply:
-      'Away from the keyboard, Anže is usually out shooting photography, exploring Slovenian backroads, or hanging out with his dog. The gallery artifact on the right is ready for his favorite frames.',
+      'Away from the keyboard, Anže is usually out with his Sony α7 III, traveling, riding Slovenian roads, or spending time with his Australian Shepherd. I’ve opened a small curated gallery on the right — click any shot to inspect it full-size.',
     followUps: ['See Slovenian Ride Planner', 'Back to overview', 'Open contact form'],
   },
   contact: {
